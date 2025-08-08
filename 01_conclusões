@@ -1,0 +1,15 @@
+a) Visualização 3D (dispersão em vários ângulos)
+Ao observar o conjunto em 3D, notam-se duas classes bem distintas. 
+A Classe 1 (100 pontos) forma uma nuvem compacta ao redor da origem com variância pequena, especialmente no eixo z (quase “achatada”). 
+A Classe 2 (800 pontos) aparece segmentada em 8 grupos distribuídos no plano x-y em torno da origem (com z ≈ 0), 
+cada grupo com média deslocada (±a, ±a/2, etc.) e covariância maior em x e y. 
+Rotacionando a visão, percebe-se que a separação relevante ocorre no plano x-y: os clusters da Classe 2 circundam a Classe 1, 
+enquanto no eixo z ambas têm pouca dispersão. Em síntese, a estrutura é “anular”: Classe 1 no centro; Classe 2 em 8 aglomerados ao redor.
+
+b) LDA e projeção no subespaço dos autovetores não nulos de S_w^{-1}S_b
+Com duas classes, o LDA produz um único autovalor não nulo, logo a projeção ótima é 1D. 
+O vetor de projeção w resulta alinhado à direção que maximiza a separação entre as médias de classe no plano x-y (onde está a variância discriminativa). 
+Ao projetar, os pontos da Classe 2 deslocam-se majoritariamente para valores de w^T x mais distantes dos da Classe 1, 
+gerando duas distribuições com sobreposição pequena; isso pode ser visto no scatter/histograma 1D, com médias separadas e razão de Fisher elevada. 
+Em termos práticos, um limiar entre as médias projetadas já fornece classificação eficaz, confirmando que a discriminabilidade está no arranjo radial em x-y 
+e que o eixo z pouco contribui para a decisão.

@@ -1,0 +1,14 @@
+a) PCA linear (m=2)
+- Variância explicada por PC1 e PC2: 0.7483, 0.1616 (total 0.9099).
+- Interpretação: a projeção captura principalmente a variação do plano (x,y) da espiral e parte do eixo z, mas como o método é linear, as 11 camadas em z tendem a se sobrepor. O resultado é uma curva alongada/arqueada com mistura entre níveis de z, preservando razoavelmente a ordem em θ, porém sem separar os ‘andares’.
+
+b) Kernel PCA (RBF) com m=2
+- Parâmetros avaliados (gamma): 1, 5, 10, 20.
+- Tendência observada: com gamma baixo (≈1) a projeção é suave e as camadas ainda ficam próximas; aumentando gamma (≈5–10) o mapeamento ‘desenrola’ melhor a espiral e separa os níveis de z em arcos/regiões mais distintas; com gamma muito alto (≈20) há risco de superajuste, fragmentando a estrutura e distorcendo a ordem em θ.
+  * Medida descritiva (traço da covariância no espaço projetado, maior = dispersão maior):
+    - gamma=1.0: spread=0.3061
+    - gamma=5.0: spread=0.2230
+    - gamma=10.0: spread=0.1475
+    - gamma=20.0: spread=0.0907
+
+Conclusão: PCA linear resume bem a variância global, mas não separa os ‘andares’ da espiral; Kernel PCA com RBF e gamma intermediário (≈5–10) consegue representar relações não lineares e evidenciar melhor as camadas em z, ao custo de sensibilidade à escolha do parâmetro.
