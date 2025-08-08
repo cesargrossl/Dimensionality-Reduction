@@ -1,0 +1,1 @@
+Variância explicada (PC1, PC2): [0.74833076 0.16158785]
